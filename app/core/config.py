@@ -22,6 +22,27 @@ class Settings(BaseSettings):
     client_x509_cert_url: Optional[str] = None
     email: Optional[str] = None
 
+    # Название и Версия Google API
+    google_sheets_version = 'v4'
+    google_drive_version = 'v3'
+
+    # Константы для Google Sheets API
+    g_sheets_consts = {
+        'title': 'Лист1',  # Название листа таблицы
+        'gridProperties': {  # Параметры размера таблицы
+            'rowCount': 500,
+            'columnCount': 3
+        },
+
+        # Параметр направления ввода данных в таблицу
+        'majorDimension': 'ROWS',
+
+        # Параметр range определяет диапазон вводимых данных
+        # A1 - колонка и клетка, с которых начинается ввод собранных данных
+        # C - колонка, на которой заканчивается диапазон вводимых данных
+        'range': 'A1:C'
+    }
+
     class Config:
         env_file = '.env'
 
